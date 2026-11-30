@@ -218,7 +218,7 @@ def start_job_runner():
         have_jobs = True
         while have_jobs:
             with SessionLocal() as session:
-                jobs = (
+                jobs = session.scalars(
                     select(Job)
                     .filter(
                         Job.triggering_mode == TriggeringMode.AUTO,
@@ -226,8 +226,7 @@ def start_job_runner():
                     )
                     .order_by(Job.id)
                     .limit(JOB_EXECUTION_BATCH_SIZE)
-                    .all()
-                )
+                ).all()
                 if not jobs:
                     have_jobs = False
                     continue
