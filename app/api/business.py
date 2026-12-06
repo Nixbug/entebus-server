@@ -24,7 +24,7 @@ from geoalchemy2 import Geography
 
 from app.api.bearer import oauth2_executive, bearer_vendor
 from app.src import schemas
-from app.src.constants import MINIO_BUCKET
+from app.src.constants import RUSTFS_BUCKET
 from app.src.db import (
     Business,
     BusinessWallet,
@@ -470,7 +470,7 @@ def delete_business(
 
     # Delete vendor images from object storage
     for vendor_image in vendor_images:
-        delete_file(MINIO_BUCKET, f"{PREFIX_VENDOR_IMAGES}/{vendor_image.id}")
+        delete_file(RUSTFS_BUCKET, f"{PREFIX_VENDOR_IMAGES}/{vendor_image.id}")
 
     log_event(token, request_info, business_data)
 

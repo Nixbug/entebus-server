@@ -46,7 +46,7 @@ from app.src.validators import (
     authorize_operator,
 )
 from app.src.constants import (
-    MINIO_BUCKET,
+    RUSTFS_BUCKET,
     MAX_IMAGE_FILE_SIZE,
     MAX_IMAGE_RESOLUTION,
     MIN_IMAGE_FILE_SIZE,
@@ -220,7 +220,7 @@ async def create_vehicle_image(
     session.add(vehicle_image)
     session.flush()
     upload_file(
-        MINIO_BUCKET,
+        RUSTFS_BUCKET,
         f"{PREFIX_VEHICLE_IMAGES}/{vehicle_image.id}",
         len(file_bytes),
         BytesIO(file_bytes),
@@ -259,7 +259,7 @@ def delete_vehicle_image(
     vehicle_image_data = jsonable_encoder(vehicle_image)
     session.delete(vehicle_image)
     session.commit()
-    delete_file(MINIO_BUCKET, f"{PREFIX_VEHICLE_IMAGES}/{vehicle_image.id}")
+    delete_file(RUSTFS_BUCKET, f"{PREFIX_VEHICLE_IMAGES}/{vehicle_image.id}")
     log_event(token, request_info, vehicle_image_data)
 
 
@@ -329,7 +329,7 @@ def fetch_vehicle_image(
         raise exceptions.UnknownValue(VehicleImage.id)
 
     file_bytes = download_file(
-        MINIO_BUCKET,
+        RUSTFS_BUCKET,
         f"{PREFIX_VEHICLE_IMAGES}/{vehicle_image.id}",
     )
     assert file_bytes is not None, "Downloaded file bytes should not be None"

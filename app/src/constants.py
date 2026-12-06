@@ -61,13 +61,13 @@ VALKEY_PASSWORD = environ.get("VALKEY_PASSWORD") or None
 
 
 # ---------------------------------------------------------------------------
-# MinIO configuration
+# RustFS configuration
 # ---------------------------------------------------------------------------
-MINIO_HOST = environ.get("MINIO_HOST", "localhost")
-MINIO_PORT = environ.get("MINIO_PORT", "9000")
-MINIO_USERNAME = environ.get("MINIO_USERNAME", "minio")
-MINIO_PASSWORD = environ.get("MINIO_PASSWORD", "password")
-MINIO_BUCKET = environ.get("MINIO_BUCKET", "entebus-development")
+RUSTFS_HOST = environ.get("RUSTFS_HOST", "localhost")
+RUSTFS_PORT = environ.get("RUSTFS_PORT", "9000")
+RUSTFS_USERNAME = environ.get("RUSTFS_USERNAME", "rustfs")
+RUSTFS_PASSWORD = environ.get("RUSTFS_PASSWORD", "password")
+RUSTFS_BUCKET = environ.get("RUSTFS_BUCKET", "entebus-development")
 
 
 # ---------------------------------------------------------------------------

@@ -4,7 +4,7 @@ from alembic import command
 from alembic.config import Config
 from sqlalchemy import text
 from alembic.script import ScriptDirectory
-from app.src.constants import MINIO_BUCKET
+from app.src.constants import RUSTFS_BUCKET
 from app.src.enums import (
     CompanyStatus,
     GenderType,
@@ -92,12 +92,12 @@ def downgrade(step):
 
 
 def create_bucket():
-    minio.create_bucket(MINIO_BUCKET)
+    minio.create_bucket(RUSTFS_BUCKET)
     print("* Bucket created")
 
 
 def delete_bucket():
-    minio.delete_bucket(MINIO_BUCKET)
+    minio.delete_bucket(RUSTFS_BUCKET)
     print("* Bucket deleted")
 
 

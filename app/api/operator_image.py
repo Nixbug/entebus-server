@@ -23,7 +23,7 @@ from sqlalchemy.orm.session import Session
 from app.api.bearer import bearer_operator, oauth2_executive
 from app.src import exceptions, schemas
 from app.src.constants import (
-    MINIO_BUCKET,
+    RUSTFS_BUCKET,
     MAX_IMAGE_FILE_SIZE,
     MAX_IMAGE_RESOLUTION,
     MIN_IMAGE_FILE_SIZE,
@@ -214,7 +214,7 @@ async def create_operator_image(
     session.add(operator_image)
     session.flush()
     upload_file(
-        MINIO_BUCKET,
+        RUSTFS_BUCKET,
         f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}",
         len(file_bytes),
         BytesIO(file_bytes),
@@ -245,7 +245,7 @@ def delete_operator_image(
     operator_image_data = jsonable_encoder(operator_image)
     session.delete(operator_image)
     session.commit()
-    delete_file(MINIO_BUCKET, f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}")
+    delete_file(RUSTFS_BUCKET, f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}")
     log_event(token, request_info, operator_image_data)
 
 
@@ -313,7 +313,7 @@ def fetch_operator_image(
         raise exceptions.UnknownValue(OperatorImage.id)
 
     file_bytes = download_file(
-        MINIO_BUCKET,
+        RUSTFS_BUCKET,
         f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}",
     )
     assert file_bytes is not None, "Downloaded file bytes should not be None"

@@ -22,7 +22,7 @@ from sqlalchemy.orm.session import Session
 
 from app.api.bearer import bearer_operator, oauth2_executive
 from app.src import exceptions, schemas
-from app.src.constants import MAX_OPERATORS_PER_COMPANY, MINIO_BUCKET
+from app.src.constants import MAX_OPERATORS_PER_COMPANY, RUSTFS_BUCKET
 from app.src.db import (
     ExecutiveToken,
     Operator,
@@ -432,7 +432,7 @@ def delete_operator(
 
     # Delete operator images from object storage.
     for operator_image in operator_images:
-        delete_file(MINIO_BUCKET, f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}")
+        delete_file(RUSTFS_BUCKET, f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}")
 
     log_event(token, request_info, operator_account_data)
 

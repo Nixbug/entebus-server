@@ -10,7 +10,7 @@ The **Entebus Server** is a high-performance API server built with [FastAPI](htt
 
 - ⚡ **High-performance** API with FastAPI + Uvicorn  
 - 🐘 **PostGIS support** for geospatial data  
-- 📦 **MinIO integration** for object storage  
+- 📦 **RustFS integration** for object storage  
 - 📊 **OpenObserve** for logs, metrics & traces  
 - ⚡ **Valkey support** for caching & queues  
 - 🐳 Ready-to-use **Docker image** with CI-friendly tags  
@@ -72,16 +72,17 @@ docker run -d --name postgis \
     postgis/postgis:18-3.6-alpine
 ```
 
-**MinIO (object storage)**
+**RustFS (object storage)**
 
 ```bash
-docker run -d --name minio \
+docker run -d --name rustfs \
     --restart unless-stopped \
-    -e MINIO_ROOT_USER=minio \
-    -e MINIO_ROOT_PASSWORD=password \
+    -e RUSTFS_ACCESS_KEY=rustfs \
+    -e RUSTFS_SECRET_KEY=password \
     -p 9000:9000 \
     -p 9001:9001 \
-    minio/minio:RELEASE.2025-09-07T16-13-09Z server /data --console-address ":9001"
+    rustfs/rustfs:1.0.7 \
+    /data
 ```
 
 **OpenObserve (logs, traces, metrics)**
@@ -109,7 +110,7 @@ If your want a Valkey database with password-protection, include `--requirepass 
 
 ## 🗄️ Database Setup & Management
 
-All database migrations and schema management are handled via **Alembic** and the helper script `setup.py`. This script provides commands for revising, migrating, resetting, and managing DB tables and the MinIO bucket.
+All database migrations and schema management are handled via **Alembic** and the helper script `setup.py`. This script provides commands for revising, migrating, resetting, and managing DB tables and the RustFS bucket.
 
 
 ### Usage
@@ -133,8 +134,8 @@ python -m app.setup tables create                   # Create all tables directly
 python -m app.setup tables delete                   # Delete all tables (without migrations)
 python -m app.setup tables init                     # Initialize the database with default data
 
-python -m app.setup bucket create                  # Create MinIO bucket
-python -m app.setup bucket delete                  # Delete MinIO bucket
+python -m app.setup bucket create                  # Create S3 bucket
+python -m app.setup bucket delete                  # Delete S3 bucket
 ```
 
 

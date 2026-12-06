@@ -24,7 +24,7 @@ from geoalchemy2 import Geography
 
 from app.api.bearer import oauth2_executive, bearer_operator
 from app.src import schemas
-from app.src.constants import MINIO_BUCKET
+from app.src.constants import RUSTFS_BUCKET
 from app.src.db import (
     Company,
     CompanyWallet,
@@ -408,10 +408,10 @@ def delete_company(
 
     # Delete operator images from object storage
     for operator_image in operator_images:
-        delete_file(MINIO_BUCKET, f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}")
+        delete_file(RUSTFS_BUCKET, f"{PREFIX_OPERATOR_IMAGES}/{operator_image.id}")
     # Delete vehicle images from object storage
     for vehicle_image in vehicle_images:
-        delete_file(MINIO_BUCKET, f"{PREFIX_VEHICLE_IMAGES}/{vehicle_image.id}")
+        delete_file(RUSTFS_BUCKET, f"{PREFIX_VEHICLE_IMAGES}/{vehicle_image.id}")
 
     log_event(token, request_info, company_data)
 
