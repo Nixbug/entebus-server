@@ -20,7 +20,7 @@ from sqlalchemy import String, or_, select, update
 from sqlalchemy.orm.session import Session
 
 from app.api.bearer import oauth2_executive
-from app.src.constants import MINIO_BUCKET
+from app.src.constants import RUSTFS_BUCKET
 from app.src.db import Executive, ExecutiveImage, ExecutiveToken, get_db_session
 from app.src.enums import AccountStatus, GenderType, OrderIn
 from app.src.filters import (
@@ -343,7 +343,7 @@ def delete_executive(
 
     # Delete executive images from object storage.
     for executive_image in executive_images:
-        delete_file(MINIO_BUCKET, f"{PREFIX_EXECUTIVE_IMAGES}/{executive_image.id}")
+        delete_file(RUSTFS_BUCKET, f"{PREFIX_EXECUTIVE_IMAGES}/{executive_image.id}")
 
     log_event(token, request_info, executive_account_data)
 

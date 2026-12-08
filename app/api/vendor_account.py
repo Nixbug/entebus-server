@@ -22,7 +22,7 @@ from sqlalchemy.orm.session import Session
 
 from app.api.bearer import bearer_vendor, oauth2_executive
 from app.src import exceptions, schemas
-from app.src.constants import MAX_VENDORS_PER_COMPANY, MINIO_BUCKET
+from app.src.constants import MAX_VENDORS_PER_COMPANY, RUSTFS_BUCKET
 from app.src.db import (
     ExecutiveToken,
     Vendor,
@@ -430,7 +430,7 @@ def delete_vendor(
 
     # Delete vendor images from object storage.
     for vendor_image in vendor_images:
-        delete_file(MINIO_BUCKET, f"{PREFIX_VENDOR_IMAGES}/{vendor_image.id}")
+        delete_file(RUSTFS_BUCKET, f"{PREFIX_VENDOR_IMAGES}/{vendor_image.id}")
 
     log_event(token, request_info, vendor_account_data)
 

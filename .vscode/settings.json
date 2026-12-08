@@ -14,6 +14,7 @@
         "onupdate",
         "OPENOBSERVE",
         "rrule",
+        "rustfs",
         "sessionmaker",
         "sqlstate",
         "valkey"

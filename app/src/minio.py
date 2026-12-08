@@ -9,14 +9,14 @@ from typing import BinaryIO, Optional
 from minio import Minio
 from minio.error import S3Error
 
-from app.src.constants import MINIO_HOST, MINIO_PASSWORD, MINIO_PORT, MINIO_USERNAME
+from app.src.constants import RUSTFS_HOST, RUSTFS_PASSWORD, RUSTFS_PORT, RUSTFS_USERNAME
 
 # MinIO client instance
 client: Minio = Minio(
-    endpoint=f"{MINIO_HOST}:{MINIO_PORT}",
-    access_key=MINIO_USERNAME,
-    secret_key=MINIO_PASSWORD,
-    secure=(MINIO_PORT == "443"),
+    endpoint=f"{RUSTFS_HOST}:{RUSTFS_PORT}",
+    access_key=RUSTFS_USERNAME,
+    secret_key=RUSTFS_PASSWORD,
+    secure=(RUSTFS_PORT == "443"),
 )
 
 

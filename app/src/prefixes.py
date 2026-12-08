@@ -1,8 +1,8 @@
 """
-Shared object key prefixes for MinIO storage.
+Shared object key prefixes for RustFS storage.
 
 This module centralizes object key prefixes used with the common
-`MINIO_BUCKET` to keep storage paths consistent across all APIs.
+`RUSTFS_BUCKET` to keep storage paths consistent across all APIs.
 
 Pattern:
     <prefix>/<primary_key>
